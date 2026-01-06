@@ -1,3 +1,4 @@
+import { useState } from "react";
 import styled from "styled-components";
 import { FaRocket } from "react-icons/fa";
 import { MyBox, MyBox2, MyBox3 } from "./styled";
@@ -29,18 +30,28 @@ const labels = [
 ];
 
 function App() {
+  const [entrarList, setEntrarList] = useState(labels.map(() => true));
+
+  const toggleEntrar = (index: number) => {
+    setEntrarList((prev) =>
+      prev.map((value, i) => (i === index ? !value : value))
+    );
+  };
+
   return (
     <Page>
       <Row>
         {labels.map((text, i) => (
-          <MyBox key={`b1-${i}`}>{text}</MyBox>
+          <MyBox $entrar={entrarList[i]} onClick={() => toggleEntrar(i)}>
+            {text}
+          </MyBox>
         ))}
       </Row>
 
       <Row>
         {labels.map((text, i) => (
           <MyBox2 key={`b2-${i}`}>
-            <FaRocket size={28} />
+            <FaRocket />
             {text}
           </MyBox2>
         ))}

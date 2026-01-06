@@ -1,5 +1,10 @@
 import styled from "styled-components";
 
+/* 🔹 Props (transient prop) */
+type BoxProps = {
+  $entrar?: boolean;
+};
+
 /* 🧱 Base común */
 const BaseBox = styled.div`
   width: 220px;
@@ -15,12 +20,13 @@ const BaseBox = styled.div`
   text-align: center;
 
   border-radius: 16px;
-  transition: all 0.25s ease;
+  transition: all 0.3s ease;
+  cursor: pointer;
 `;
 
-/* 🔵 Box 1 — Card moderna / glass */
-export const MyBox = styled(BaseBox)`
-  background: linear-gradient(135deg, #6366f1, #22d3ee);
+/* 🔵 Box 1 — Card moderna / animada */
+export const MyBox = styled(BaseBox)<BoxProps>`
+  background: ${({ $entrar }) => ($entrar ? "#3b82f6" : "#ef4444")};
   color: #0f172a;
 
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15),
@@ -41,7 +47,6 @@ export const MyBox2 = styled(BaseBox)`
   text-transform: uppercase;
   letter-spacing: 1px;
 
-  /* 👇 clave para icono + texto */
   flex-direction: column;
   gap: 8px;
 
@@ -67,21 +72,19 @@ export const MyBox3 = styled(BaseBox)`
   background-size: cover;
   background-position: center;
 
-  /* overlay */
   &::before {
     content: "";
     position: absolute;
     inset: 0;
-    background: rgba(0, 0, 0, 0.25);
+    background: rgba(0, 0, 0, 0.35);
   }
 
-  /* texto arriba del overlay */
   & > * {
     position: relative;
     z-index: 1;
   }
 
   &:hover {
-    transform: scale(1.04);
+    transform: scale(1.05);
   }
 `;
